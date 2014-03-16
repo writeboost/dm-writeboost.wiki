@@ -1,1 +1,1 @@
-Welcome to the dm-lc wiki!
+Welcome to the dm-writeboost wiki!
