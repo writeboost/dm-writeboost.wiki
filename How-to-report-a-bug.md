@@ -1,5 +1,3 @@
-# How to report a bug
-
 You are using dm-writeboost and you met a kernel panic. Take a breath first.
 
 I am really a busy person so I will ignore non-scientific
