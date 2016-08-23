@@ -14,3 +14,6 @@ This is list of very frequent questions and the answers to them.
 
 **Q. Why is read-caching is marked experimental?**  
 **A.**
+
+**Q. drop_caches never ends**  
+**A.**
