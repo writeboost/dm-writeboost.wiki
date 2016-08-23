@@ -17,3 +17,6 @@ This is list of very frequent questions and the answers to them.
 
 **Q. drop_caches never ends**  
 **A.**
+
+＊＊Q. What is "update_sb_record_interval"?  
+**A.**
