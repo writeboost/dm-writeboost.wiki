@@ -32,5 +32,10 @@ This strategy is also advantageous to the lifetime of the SSD caching device. Wi
 
 ## Limitation
 
-The purity described in the Math section leads to one limitation that we can't implement write bypassing. This is because the equation presumes that all side-effects are once written to the caching device and then written back to the backing store, they aren't allowed to bypass the caching device.
+The purity described in the Math section leads to one limitation that we can't implement write bypassing. Write bypassing is a method that writes larger than some threshold bypass the caching device but goes to the backing store directly. This is because the equation presumes that all side-effects are once written to the caching device and then written back to the backing store, they aren't allowed to bypass the caching device.
 
+But I think this doesn't matter so much in reality because if the workload is helped by the bypassing, it means SSD caching device doesn't do any help in the first place, at least for the write-caching.
+
+For workloads that write bypassing helps, I recommend write-around caching by setting `write_around_mode` to 1 and `read_cache_threshold` to non-zero. Unlike write-caching, read-caching is implemented bypassing with the threshold value.
+
+Or you can keep the write-caching enabled because the lifetime of the caching device reduced by the extra writes that should be bypassed is eased because lifetime is maximized by the log-structured nature. In addition, writeboost implements sophisticated writeback optimization algorithm to efficiently writeback the written data, therefore the performance benefit of bypassing is not remarkable.
