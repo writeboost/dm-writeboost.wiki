@@ -14,7 +14,7 @@ where **LWID** means Last Writeback ID and **LFID** means Last Flushed ID. And t
 
 Now let's think about the situation that we've accidentally lost the caching device. This is a situation which should be carefully considered when it comes to production use. Losing caching device means losing side-effects after LWID so the CurrentState becomes
 
-http://mathurl.com/gu4vuee.png
+![](http://mathurl.com/gu4vuee.png)
 
 The point is, the CurrentState left is some kind of snapshot of older time when the CID was the LWID. Therefore, the filesystem or database using the writeboost'd device doesn't corrupt (precisely, it may corrupt due to the log boundary) but forgot some newer memories.
 
