@@ -12,9 +12,6 @@ This is list of very frequent questions and the answers to them.
 **Q. How much memory do we need to construct a writeboost'd device?**  
 **A.**
 
-**Q. Why is read-caching is marked experimental?**  
-**A.**
-
 **Q. drop_caches never ends**  
 **A.**
 
