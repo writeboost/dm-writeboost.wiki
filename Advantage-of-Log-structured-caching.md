@@ -20,8 +20,17 @@ The point is, the CurrentState left is some kind of snapshot of older time when 
 
 This property is quite helpful in the production use case and may let you reduce the extra costs to protect the caching device by using RAID, depending on the use case.
 
-## Durability & Performance
+## Durability
 
 Each log is 512KB in size. The first 4KB is used as metadata and the last 127 4KB blocks are used for the data. The metadata section has CRC32 checksum to validate the log. Without the checksum, we can't protect the data from so-called partial write, the data is partially written in the caching device when sudden power fault's happened on the previous run.
 
+## Performance
+
 Writeboost copies the in-coming write data to the rambuf and builds a log with the metadata at the start 4KB section. And then it flushes the log to the caching device sequentially. This way, the random 4KB writes submitted to the writeboost'd device are finally written in 512KB sequential writes. This sounds like a magic but it's seriously real. As a result, the random write 4KB throughput is close to the 512KB sequential write to the caching device because the overhead of writing to the rambuf is trivial.
+
+This strategy is also advantageous to the lifetime of the SSD caching device. With the property that writeboost'd device only goes back the older time like snapshotting, this gives users more chance to eliminate extra cost for caching device redundancy.
+
+## Limitation
+
+The purity described in the Math section leads to one limitation that we can't implement write bypassing. This is because the equation presumes that all side-effects are once written to the caching device and then written back to the backing store, they aren't allowed to bypass the caching device.
+
