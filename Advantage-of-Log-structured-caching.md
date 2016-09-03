@@ -7,14 +7,14 @@ The current state of the storage is given by the following equation. The **InitS
 
 The second term of the rhs can be decomposed into three terms and the equation becomes
 
-
+![](http://mathurl.com/jjbnfe6.png)
 
 
 where **LWID** means Last Writeback ID and **LFID** means Last Flushed ID. And the **Rambuf** is side-effects that is still in volatile rambuf but not flushed to the caching device yet. Writeboost is designed to follow this equation by writing back the logs from the older one and never write back any newer side-effects before older logs is finished written back.
 
 Now let's think about the situation that we've accidentally lost the caching device. This is a situation which should be carefully considered when it comes to production use. Losing caching device means losing side-effects after LWID so the CurrentState becomes
 
-
+http://mathurl.com/gu4vuee.png
 
 The point is, the CurrentState left is some kind of snapshot of older time when the CID was the LWID. Therefore, the filesystem or database using the writeboost'd device doesn't corrupt (precisely, it may corrupt due to the log boundary) but forgot some newer memories.
 
