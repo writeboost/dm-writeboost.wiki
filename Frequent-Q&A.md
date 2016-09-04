@@ -13,7 +13,7 @@ This is list of very frequent questions and the answers to them.
 **A.**
 
 **Q. drop_caches never ends**  
-**A.**
+**A.** drop_caches waits for all dirty data is written back and the dirty data may locates in the rambuf other than caching device. You have to first flush the dirty caches in the rambuf to the caching device. Do `dmsetup suspend` and then `dmsetup resume` to forcibly flush the current rambuf.
 
 **Q. What is "update_sb_record_interval"?**  
 **A.**
