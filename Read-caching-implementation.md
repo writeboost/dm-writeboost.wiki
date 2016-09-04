@@ -15,4 +15,8 @@ struct read_cache_cell {
 };
 ```
 
+With the tunable parameter `read_cache_threshold` set, read-caching detects sequentiality within the 2048 cells and cancels the cells included in the sequentiality. `read_cache_cell` is maintained in the rb tree because taking the cells out of the tree is sorted in ascending order which helps detect sequentiality.
+
+The struct `dirtiness` indicates the dirtiness of a cache block. `is_dirty` is set false if it's read-caching, otherwise true, and no need to write back. `data_bits` is the bit mask of valid sectors in the 4KB cache block. Therefore all read-cached blocks are set `is_dirty=false` and `data_bits=255`. This way, we can mix write-caching and read-caching in unified manner.
+
 
