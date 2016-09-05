@@ -11,5 +11,4 @@ The safest and recommended way to upgrade Writeboost is:
 
 If you are stick to this upgrade procedure, you are completely free from unnoticed lack of compatibility.
 
-
-
+Another benefit of this upgrade procedure is you can avoid taking much time on log-replay because you reformat the caching device, which is executed at reconstruction time.
