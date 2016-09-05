@@ -9,3 +9,7 @@ The safest and recommended way to upgrade Writeboost is:
 5. Reboot.
 6. Reconstruct Writeboost'd device.
 
+If you are stick to this upgrade procedure, you are completely free from unnoticed lack of compatibility.
+
+
+
